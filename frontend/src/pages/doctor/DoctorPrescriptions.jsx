@@ -15,7 +15,7 @@ function DoctorPrescriptions() {
 			const token = localStorage.getItem("doctorToken");
 
 			const response = await fetch(
-				`http://localhost:5000/api/consultations/${consultationId}/send-prescription`,
+				`${import.meta.env.VITE_API_URL}/api/consultations/${consultationId}/send-prescription`,
 				{
 					method: "PUT",
 					headers: {
@@ -45,7 +45,7 @@ function DoctorPrescriptions() {
 	const fetchConsultations = async () => {
 		try {
 			const response = await fetch(
-				"http://localhost:5000/api/consultations/doctor",
+				`${import.meta.env.VITE_API_URL}/api/consultations/doctor`,
 				{
 					headers: {
 						Authorization: `Bearer ${token}`,
@@ -250,7 +250,7 @@ function DoctorPrescriptions() {
 											className="view-pdf-button"
 											onClick={() =>
 												window.open(
-													`http://localhost:5000${consultation.prescription.pdfUrl}`,
+													`${import.meta.env.VITE_API_URL}${consultation.prescription.pdfUrl}`,
 													"_blank"
 												)
 											}

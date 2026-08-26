@@ -14,7 +14,7 @@ function Doctors() {
   const fetchDoctors = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/doctors"
+        `${import.meta.env.VITE_API_URL}/api/doctors`
       );
 
       const data = await response.json();
@@ -101,7 +101,7 @@ function Doctors() {
                 {doctor.profileImage ? (
 
                   <img
-                    src={`http://localhost:5000${doctor.profileImage}`}
+                    src={`${import.meta.env.VITE_API_URL}${doctor.profileImage}`}
                     alt={doctor.name}
                     className="doctor-image"
                   />

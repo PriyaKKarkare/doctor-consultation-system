@@ -48,7 +48,7 @@ function DoctorPrescriptionForm() {
       const token = localStorage.getItem("doctorToken");
 
       const response = await fetch(
-        `http://localhost:5000/api/consultations/${consultation._id}/prescription`,
+        `${import.meta.env.VITE_API_URL}/api/consultations/${consultation._id}/prescription`,
         {
           method: "PUT",
           headers: {

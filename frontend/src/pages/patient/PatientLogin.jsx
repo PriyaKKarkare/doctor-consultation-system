@@ -32,7 +32,7 @@ function PatientLogin() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/patients/login",
+        `${import.meta.env.VITE_API_URL}/api/patients/login`,
         {
           method: "POST",
 

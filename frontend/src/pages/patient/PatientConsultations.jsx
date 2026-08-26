@@ -24,11 +24,11 @@ function PatientConsultations() {
         );
 
       const response = await fetch(
-        "http://localhost:5000/api/consultations/patient",
+        `${import.meta.env.VITE_API_URL}/api/consultations/patient`,
         {
           headers: {
             Authorization:
-              `Bearer ${token}`,
+              `Bearer ${ token }`,
           },
         }
       );
@@ -307,41 +307,42 @@ function PatientConsultations() {
                       .pdfUrl && (
 
                       <a
-                        href={`http://localhost:5000${consultation.prescription.pdfUrl}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="pdf-button"
-                      >
-                        View Prescription PDF
-                      </a>
+                        href={`${import.meta.env.VITE_API_URL}${consultation.prescription.pdfUrl}`}
+        target = "_blank"
+                        rel = "noreferrer"
+                        className = "pdf-button"
+        >
+        View Prescription PDF
+                      </a >
 
-                    )}
+                    )
+}
 
-                  </div>
+                  </div >
 
                 ) : (
 
-                  <div className="waiting-prescription">
+  <div className="waiting-prescription">
 
-                    <p>
-                      Doctor has not written
-                      the prescription yet.
-                    </p>
+    <p>
+      Doctor has not written
+      the prescription yet.
+    </p>
 
-                  </div>
+  </div>
 
-                )}
+)}
 
-              </div>
+              </div >
 
             )
           )}
 
-        </div>
+        </div >
 
       )}
 
-    </div>
+    </div >
   );
 }
 

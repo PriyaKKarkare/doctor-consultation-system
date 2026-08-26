@@ -145,7 +145,7 @@ function DoctorProfile() {
 
             {doctor?.profileImage ? (
               <img
-                src={`http://localhost:5000${doctor.profileImage}`}
+                src={`${import.meta.env.VITE_API_URL}${doctor.profileImage}`}
                 alt={doctor.name}
                 className="profile-image"
               />
