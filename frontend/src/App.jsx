@@ -16,7 +16,7 @@ import PatientLogin from "./pages/patient/PatientLogin";
 import Doctors from "./pages/patient/Doctors";
 import Consultation from "./pages/patient/Consultation";
 import PatientConsultations from "./pages/patient/PatientConsultations";
-import PatientDashboard from "./pages/patient/patientDashboard";
+import PatientDashboard from "./pages/patient/PatientDashboard";
 
 function App() {
   return (
