@@ -3,12 +3,21 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const path = require("path");
+const fs = require("fs");
 
 const doctorRoutes = require("./routes/doctorRoutes");
 const patientRoutes = require("./routes/patientRoutes");
 const consultationRoutes = require("./routes/consultationRoutes");
 
 dotenv.config();
+
+// Create uploads folder if it doesn't exist
+const uploadsPath = path.join(__dirname, "uploads");
+
+
+if (!fs.existsSync(uploadsPath)) {
+	fs.mkdirSync(uploadsPath, { recursive: true });
+}
 
 // Connect MongoDB
 connectDB();
@@ -21,7 +30,7 @@ app.use(express.json());
 
 app.use("/api/doctors", doctorRoutes);
 app.use("/api/patients", patientRoutes);
-app.use("/uploads", express.static( path.join(__dirname, "uploads")));
+app.use("/uploads", express.static(uploadsPath));
 app.use("/api/consultations", consultationRoutes);
 
 // Test route

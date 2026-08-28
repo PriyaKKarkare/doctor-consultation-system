@@ -15,7 +15,7 @@ const doctorSignup = async (req, res) => {
 		} = req.body || {};
 
 		const profileImage = req.file
-			? `/uploads/${req.file.filename}`
+			? `${process.env.BACKEND_URL}/uploads/${req.file.filename}`
 			: "";
 
 		// Check required fields
