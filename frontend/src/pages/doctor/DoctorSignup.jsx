@@ -145,11 +145,7 @@ function DoctorSignup() {
       // BACKEND CALL
       // ============================
 
-      const response =
-        await api.post(
-          "/doctors/signup",
-          data
-        );
+      const response = await api.post("/doctors/signup", data);
 
 
       console.log(
