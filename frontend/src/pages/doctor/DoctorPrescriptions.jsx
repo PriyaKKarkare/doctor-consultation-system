@@ -272,7 +272,7 @@ function DoctorPrescriptions() {
 										</button>
 									)}
 
-									{/* <button
+									<button
 										className="prescription-button"
 										onClick={() =>
 											navigate("/doctor/prescription", {
@@ -283,12 +283,6 @@ function DoctorPrescriptions() {
 										{consultation.prescription?.careToBeTaken
 											? "Edit Prescription"
 											: "Write Prescription"}
-									</button> */}
-									<button
-										className="done-button"
-										onClick={() => navigate("/doctor/profile")}
-									>
-										Done
 									</button>
 
 								</div>

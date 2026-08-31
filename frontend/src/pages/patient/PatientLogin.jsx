@@ -67,7 +67,7 @@ function PatientLogin() {
       alert("Login successful");
 
       // Go to doctors list
-      navigate("/patient/doctors");
+      navigate("/patient/dashboard");
 
     } catch (error) {
       console.error("Patient login error:", error);
