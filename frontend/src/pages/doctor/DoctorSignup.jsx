@@ -29,14 +29,11 @@ function DoctorSignup() {
   // ============================
 
   const handleChange = (e) => {
-
     const { name, value } = e.target;
-
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-
   };
 
 
@@ -45,9 +42,7 @@ function DoctorSignup() {
   // ============================
 
   const handleImageChange = (e) => {
-
     const file = e.target.files[0];
-
     setFormData((prev) => ({
       ...prev,
       profileImage: file,
@@ -67,7 +62,6 @@ function DoctorSignup() {
     setError("");
 
     setSuccess("");
-
 
     // Password check
 
