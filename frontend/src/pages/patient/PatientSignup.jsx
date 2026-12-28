@@ -53,7 +53,7 @@ function PatientSignup() {
       }
 
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/patients/signup`,
+        `${import.meta.env.VITE_API_URL}/patients/signup`,
         {
           method: "POST",
           body: data,

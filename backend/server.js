@@ -19,15 +19,24 @@ if (!fs.existsSync(uploadsPath)) {
 	fs.mkdirSync(uploadsPath, { recursive: true });
 }
 
-// Connect MongoDB
-connectDB();
+// // Connect MongoDB
+// connectDB();
 
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+	origin: [
+		"http://localhost:5173",
+		"https://doctor-consultation-system.vercel.app"
+	],
+	credentials: true,
+	methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+	allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
 app.use(express.json());
-app.use(express.urlencoded({extended:true}))
+app.use(express.urlencoded({ extended: true }))
 
 app.use("/api/doctors", doctorRoutes);
 app.use("/api/patients", patientRoutes);
@@ -40,6 +49,9 @@ app.get("/", (req, res) => {
 		message: "Online Prescription API is running",
 	});
 });
+
+// Connect MongoDB
+connectDB();
 
 const PORT = process.env.PORT || 5000;
 

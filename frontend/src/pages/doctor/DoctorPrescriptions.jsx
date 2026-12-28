@@ -15,7 +15,7 @@ function DoctorPrescriptions() {
 			const token = localStorage.getItem("doctorToken");
 
 			const response = await fetch(
-				`${import.meta.env.VITE_API_URL}/api/consultations/${consultationId}/send-prescription`,
+				`${import.meta.env.VITE_API_URL}/consultations/${consultationId}/send-prescription`,
 				{
 					method: "PUT",
 					headers: {
@@ -45,7 +45,7 @@ function DoctorPrescriptions() {
 	const fetchConsultations = async () => {
 		try {
 			const response = await fetch(
-				`${import.meta.env.VITE_API_URL}/api/consultations/doctor`,
+				`${import.meta.env.VITE_API_URL}/consultations/doctor`,
 				{
 					headers: {
 						Authorization: `Bearer ${token}`,

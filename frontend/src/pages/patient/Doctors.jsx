@@ -14,7 +14,7 @@ function Doctors() {
   const fetchDoctors = async () => {
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/doctors`
+        `${import.meta.env.VITE_API_URL}/doctors`
       );
 
       const data = await response.json();

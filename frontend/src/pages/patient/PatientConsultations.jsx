@@ -24,7 +24,7 @@ function PatientConsultations() {
         );
 
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/consultations/patient`,
+        `${import.meta.env.VITE_API_URL}/consultations/patient`,
         {
           headers: {
             Authorization:

@@ -110,7 +110,7 @@ function Consultation() {
 			}
 
 			const response = await fetch(
-				`${import.meta.env.VITE_API_URL}/api/consultations`,
+				`${import.meta.env.VITE_API_URL}/consultations`,
 				{
 					method: "POST",
 
