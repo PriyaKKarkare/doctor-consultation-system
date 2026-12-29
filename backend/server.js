@@ -20,19 +20,19 @@ const allowedOrigins = [
 ];
 
 
-
+// CORS configuration for local and production
 const corsOptions = {
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
-
-    console.log("Blocked CORS origin:", origin);
-    return callback(new Error("Not allowed by CORS"));
-  },
-  credentials: true,
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"]
+	origin: function (origin, callback) {
+		if (!origin || allowedOrigins.includes(origin)) {
+			callback(null, true);
+		} else {
+			console.log("Blocked CORS origin:", origin);
+			callback(new Error("Not allowed by CORS"));
+		}
+	},
+	credentials: true,
+	methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+	allowedHeaders: ["Content-Type", "Authorization"]
 };
 
 
@@ -58,6 +58,7 @@ app.use("/api/consultations", consultationRoutes);
 // Test route
 app.get("/", (req, res) => {
 	res.json({
+		 success: true,
 		message: "Online Prescription API is running",
 	});
 });
