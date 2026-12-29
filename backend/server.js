@@ -11,36 +11,48 @@ const consultationRoutes = require("./routes/consultationRoutes");
 
 dotenv.config();
 
+
+const app = express();
+
+const allowedOrigins = [
+	"http://localhost:5173",
+	"https://doctor-consultation-system-dw3n.vercel.app"
+];
+
+
+
+const corsOptions = {
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    console.log("Blocked CORS origin:", origin);
+    return callback(new Error("Not allowed by CORS"));
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+};
+
+
+// Middleware
+app.use(cors(corsOptions));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }))
+
 // Create uploads folder if it doesn't exist
 const uploadsPath = path.join(__dirname, "uploads");
-
 
 if (!fs.existsSync(uploadsPath)) {
 	fs.mkdirSync(uploadsPath, { recursive: true });
 }
 
-// // Connect MongoDB
-// connectDB();
-
-const app = express();
-
-// Middleware
-app.use(cors({
-	origin: [
-		"http://localhost:5173",
-		"https://doctor-consultation-system.vercel.app"
-	],
-	credentials: true,
-	methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-	allowedHeaders: ["Content-Type", "Authorization"]
-}));
-
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }))
+app.use("/uploads", express.static(uploadsPath));
 
 app.use("/api/doctors", doctorRoutes);
 app.use("/api/patients", patientRoutes);
-app.use("/uploads", express.static(uploadsPath));
+
 app.use("/api/consultations", consultationRoutes);
 
 // Test route
