@@ -1,8 +1,9 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+// import "./DoctorPrescriptions.css";
 
 function DoctorPrescriptions() {
-
 	const navigate = useNavigate();
 
 	const [consultations, setConsultations] = useState([]);
@@ -10,10 +11,33 @@ function DoctorPrescriptions() {
 
 	const token = localStorage.getItem("doctorToken");
 
+	const fetchConsultations = async () => {
+		try {
+			const response = await fetch(
+				`${import.meta.env.VITE_API_URL}/consultations/doctor`,
+				{
+					headers: {
+						Authorization: `Bearer ${token}`,
+					},
+				}
+			);
+
+			const data = await response.json();
+
+			if (response.ok) {
+				setConsultations(data.consultations || []);
+			} else {
+				alert(data.message || "Failed to fetch consultations");
+			}
+		} catch (error) {
+			console.error("Fetch consultations error:", error);
+		} finally {
+			setLoading(false);
+		}
+	};
+
 	const handleSendPrescription = async (consultationId) => {
 		try {
-			const token = localStorage.getItem("doctorToken");
-
 			const response = await fetch(
 				`${import.meta.env.VITE_API_URL}/consultations/${consultationId}/send-prescription`,
 				{
@@ -32,40 +56,10 @@ function DoctorPrescriptions() {
 			}
 
 			alert("Prescription sent to patient successfully");
-
 			fetchConsultations();
-
 		} catch (error) {
 			console.error("Send prescription error:", error);
-
 			alert("Something went wrong");
-		}
-	};
-
-	const fetchConsultations = async () => {
-		try {
-			const response = await fetch(
-				`${import.meta.env.VITE_API_URL}/consultations/doctor`,
-				{
-					headers: {
-						Authorization: `Bearer ${token}`,
-					},
-				}
-			);
-
-			const data = await response.json();
-
-			console.log("Doctor Consultations:", data);
-
-			if (response.ok) {
-				setConsultations(data.consultations || []);
-			} else {
-				alert(data.message || "Failed to fetch consultations");
-			}
-		} catch (error) {
-			console.error("Fetch consultations error:", error);
-		} finally {
-			setLoading(false);
 		}
 	};
 
@@ -75,162 +69,120 @@ function DoctorPrescriptions() {
 
 	if (loading) {
 		return (
-			<div className="loading">
-				Loading consultations...
+			<div className="doctor-prescription-page">
+				<div className="doctor-prescription-loading">
+					Loading consultations...
+				</div>
 			</div>
 		);
 	}
 
 	return (
-		<div className="prescription-page">
+		<div className="doctor-prescription-page">
 
-			<div className="prescription-header">
-				<div>
-					<h1>Consultations & Prescriptions</h1>
-					<p>View patient consultations and manage prescriptions.</p>
-				</div>
+			{/* Page Header */}
+			<div className="doctor-prescription-header">
+				<h1>Consultations & Prescriptions</h1>
+				<p>View patient consultations and manage prescriptions.</p>
 			</div>
 
+			{/* Empty State */}
 			{consultations.length === 0 ? (
-				<div className="empty-state">
+				<div className="doctor-prescription-empty">
+					<div className="doctor-empty-icon">📋</div>
 					<h3>No consultations yet</h3>
 					<p>Patient consultations will appear here.</p>
 				</div>
 			) : (
-				<div className="consultation-list">
+
+				/* Consultation List */
+				<div className="doctor-prescription-list">
 
 					{consultations.map((consultation) => (
 						<div
-							className="consultation-card"
+							className="doctor-prescription-card"
 							key={consultation._id}
 						>
 
 							{/* Patient Information */}
-
-							<div className="patient-info">
-
-								<div className="patient-avatar">
-									{consultation.patient?.name
-										?.charAt(0)
-										?.toUpperCase()}
+							<div className="doctor-patient-info">
+								<div className="doctor-patient-avatar">
+									{consultation.patient?.name?.charAt(0)?.toUpperCase()}
 								</div>
 
 								<div>
-									<h2>
-										{consultation.patient?.name || "Patient"}
-									</h2>
-
-									<p>
-										{consultation.patient?.email}
-									</p>
+									<h2>{consultation.patient?.name || "Patient"}</h2>
+									<p>{consultation.patient?.email}</p>
 								</div>
-
 							</div>
 
-
 							{/* Consultation Details */}
+							<div className="doctor-consultation-details">
 
-							<div className="consultation-details">
-
-								<div className="detail-box">
+								<div className="doctor-detail-box">
 									<span>Age</span>
-									<strong>
-										{consultation.patient?.age || "-"}
-									</strong>
+									<strong>{consultation.patient?.age || "-"}</strong>
 								</div>
 
-								<div className="detail-box">
+								<div className="doctor-detail-box">
 									<span>Phone</span>
-									<strong>
-										{consultation.patient?.phone || "-"}
-									</strong>
+									<strong>{consultation.patient?.phone || "-"}</strong>
 								</div>
 
-								<div className="detail-box">
+								<div className="doctor-detail-box">
 									<span>Status</span>
-									<strong className="status">
+									<strong className="doctor-consultation-status">
 										{consultation.status}
 									</strong>
 								</div>
 
 							</div>
 
-
 							{/* Medical History */}
-
-							<div className="medical-section">
-
+							<div className="doctor-medical-section">
 								<h3>Current Illness</h3>
-
 								<p>
 									{consultation.currentIllnessHistory ||
 										"No information provided"}
 								</p>
-
 							</div>
 
-
-							<div className="medical-grid">
+							{/* Medical Information */}
+							<div className="doctor-medical-grid">
 
 								<div>
 									<h4>Recent Surgery</h4>
-
-									<p>
-										{consultation.recentSurgery || "None"}
-									</p>
+									<p>{consultation.recentSurgery || "None"}</p>
 								</div>
-
 
 								<div>
 									<h4>Surgery Time Span</h4>
-
-									<p>
-										{consultation.surgeryTimeSpan || "N/A"}
-									</p>
+									<p>{consultation.surgeryTimeSpan || "N/A"}</p>
 								</div>
-
 
 								<div>
 									<h4>Diabetic Status</h4>
-
-									<p>
-										{consultation.diabeticStatus}
-									</p>
+									<p>{consultation.diabeticStatus || "N/A"}</p>
 								</div>
-
 
 								<div>
 									<h4>Allergies</h4>
-
-									<p>
-										{consultation.allergies || "None"}
-									</p>
+									<p>{consultation.allergies || "None"}</p>
 								</div>
 
 							</div>
 
-
 							{/* Prescription */}
-
-							<div className="prescription-section">
-
+							<div className="doctor-prescription-section">
 								<h3>Prescription</h3>
 
 								{consultation.prescription?.careToBeTaken ? (
-									<div className="existing-prescription">
+									<div className="doctor-existing-prescription">
 
-										<p>
-											<strong>Care to be taken:</strong>
-										</p>
+										<p><strong>Care to be taken:</strong></p>
+										<p>{consultation.prescription.careToBeTaken}</p>
 
-										<p>
-											{consultation.prescription.careToBeTaken}
-										</p>
-
-										<p>
-											<strong>Medicines:</strong>
-										</p>
-
+										<p><strong>Medicines:</strong></p>
 										<p>
 											{consultation.prescription.medicines ||
 												"No medicines prescribed"}
@@ -238,16 +190,17 @@ function DoctorPrescriptions() {
 
 									</div>
 								) : (
-									<p className="no-prescription">
+									<p className="doctor-no-prescription">
 										Prescription not written yet.
 									</p>
 								)}
 
-								<div className="prescription-actions">
+								{/* Actions */}
+								<div className="doctor-prescription-actions">
 
 									{consultation.prescription?.pdfUrl && (
 										<button
-											className="view-pdf-button"
+											className="doctor-view-pdf-btn"
 											onClick={() =>
 												window.open(
 													`${import.meta.env.VITE_API_URL}${consultation.prescription.pdfUrl}`,
@@ -261,7 +214,8 @@ function DoctorPrescriptions() {
 
 									{consultation.prescription?.pdfUrl && (
 										<button
-											className="send-prescription-button"
+											className="doctor-send-prescription-btn"
+											disabled={consultation.prescription?.sentToPatient}
 											onClick={() =>
 												handleSendPrescription(consultation._id)
 											}
@@ -273,7 +227,7 @@ function DoctorPrescriptions() {
 									)}
 
 									<button
-										className="prescription-button"
+										className="doctor-write-prescription-btn"
 										onClick={() =>
 											navigate("/doctor/prescription", {
 												state: { consultation },
@@ -284,9 +238,17 @@ function DoctorPrescriptions() {
 											? "Edit Prescription"
 											: "Write Prescription"}
 									</button>
+									{/* Done Button */}
+									{/* <div className="doctor-prescription-done"> */}
+										<button
+											onClick={() => navigate("/doctor/profile")}
+											className="doctor-done-btn"
+										>
+											Done
+										</button>
+									{/* </div> */}
 
 								</div>
-
 							</div>
 
 						</div>

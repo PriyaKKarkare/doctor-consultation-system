@@ -1765,3 +1765,347 @@ button {
   }
 
 }
+
+/* =========================================
+   DOCTOR PRESCRIPTIONS PAGE
+========================================= */
+
+.doctor-prescription-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px;
+  background: #f5f8ff;
+  display: block;
+  box-sizing: border-box;
+}
+
+/* PAGE HEADER */
+
+.doctor-prescription-page .doctor-prescription-header {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 0 0 30px;
+}
+
+.doctor-prescription-page .doctor-prescription-header h1 {
+  font-size: 29px;
+  font-weight: 700;
+  color: #172033;
+  margin: 0 0 9px;
+  line-height: 1.3;
+}
+
+.doctor-prescription-page .doctor-prescription-header p {
+  color: #718096;
+  font-size: 15px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* LOADING */
+
+.doctor-prescription-page .doctor-prescription-loading {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2864e8;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* EMPTY STATE */
+
+.doctor-prescription-page .doctor-prescription-empty {
+  width: 100%;
+  min-height: 280px;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 16px;
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  box-shadow: 0 8px 25px rgba(30, 70, 140, 0.05);
+}
+
+.doctor-prescription-page .doctor-empty-icon {
+  font-size: 42px;
+  margin-bottom: 5px;
+}
+
+.doctor-prescription-page .doctor-prescription-empty h3 {
+  color: #172033;
+  font-size: 21px;
+  margin: 0;
+}
+
+.doctor-prescription-page .doctor-prescription-empty p {
+  color: #718096;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* CONSULTATION LIST */
+
+.doctor-prescription-page .doctor-prescription-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* CONSULTATION CARD */
+
+.doctor-prescription-page .doctor-prescription-card {
+  width: 100%;
+  background: #ffffff;
+  padding: 28px;
+  border: 1px solid #e5eaf2;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(30, 70, 140, 0.06);
+}
+
+/* PATIENT INFORMATION */
+
+.doctor-prescription-page .doctor-patient-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.doctor-prescription-page .doctor-patient-avatar {
+  width: 55px;
+  height: 55px;
+  min-width: 55px;
+  border-radius: 50%;
+  background: #dce8ff;
+  color: #2864e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.doctor-prescription-page .doctor-patient-info h2 {
+  font-size: 19px;
+  color: #172033;
+  margin: 0 0 5px;
+}
+
+.doctor-prescription-page .doctor-patient-info p {
+  font-size: 14px;
+  color: #718096;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* CONSULTATION DETAILS */
+
+.doctor-prescription-page .doctor-consultation-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.doctor-prescription-page .doctor-detail-box {
+  background: #f7f9fc;
+  border: 1px solid #e8edf5;
+  padding: 17px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.doctor-prescription-page .doctor-detail-box span {
+  font-size: 13px;
+  color: #718096;
+}
+
+.doctor-prescription-page .doctor-detail-box strong {
+  color: #172033;
+  font-size: 15px;
+}
+
+.doctor-prescription-page .doctor-consultation-status {
+  color: #16803c !important;
+  text-transform: capitalize;
+}
+
+/* MEDICAL SECTION */
+
+.doctor-prescription-page .doctor-medical-section {
+  margin-bottom: 22px;
+}
+
+.doctor-prescription-page .doctor-medical-section h3,
+.doctor-prescription-page .doctor-prescription-section h3 {
+  color: #172033;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 13px;
+}
+
+.doctor-prescription-page .doctor-medical-section p {
+  background: #f7f9fc;
+  padding: 16px;
+  border-radius: 10px;
+  color: #4a5568;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* MEDICAL GRID */
+
+.doctor-prescription-page .doctor-medical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.doctor-prescription-page .doctor-medical-grid>div {
+  background: #f7f9fc;
+  border: 1px solid #e8edf5;
+  padding: 17px;
+  border-radius: 10px;
+}
+
+.doctor-prescription-page .doctor-medical-grid h4 {
+  font-size: 14px;
+  color: #718096;
+  margin: 0 0 9px;
+}
+
+.doctor-prescription-page .doctor-medical-grid p {
+  font-size: 14px;
+  color: #172033;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* PRESCRIPTION SECTION */
+
+.doctor-prescription-page .doctor-prescription-section {
+  border-top: 1px solid #e8edf5;
+  padding-top: 22px;
+}
+
+.doctor-prescription-page .doctor-existing-prescription {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  padding: 17px;
+  margin-bottom: 18px;
+}
+
+.doctor-prescription-page .doctor-existing-prescription p {
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 9px;
+  overflow-wrap: anywhere;
+}
+
+.doctor-prescription-page .doctor-no-prescription {
+  color: #718096;
+  background: #f7f9fc;
+  padding: 15px;
+  border-radius: 9px;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+/* ACTION BUTTONS */
+
+.doctor-prescription-page .doctor-prescription-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.doctor-prescription-page .doctor-prescription-actions button {
+  flex: 1;
+  min-width: 150px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.doctor-prescription-page .doctor-view-pdf-btn {
+  background: #eaf0ff;
+  color: #2864e8;
+}
+
+.doctor-prescription-page .doctor-send-prescription-btn {
+  background: #e8f8ef;
+  color: #16803c;
+}
+
+.doctor-prescription-page .doctor-write-prescription-btn {
+  background: #2864e8;
+  color: #ffffff;
+}
+
+.doctor-prescription-page .doctor-done-btn {
+  background: #0a1229;
+  color: #ffffff;
+}
+
+.doctor-prescription-page .doctor-prescription-actions button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(0.97);
+}
+
+.doctor-prescription-page .doctor-prescription-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .doctor-prescription-page {
+    padding: 25px 16px;
+  }
+
+  .doctor-prescription-page .doctor-prescription-header h1 {
+    font-size: 23px;
+  }
+
+  .doctor-prescription-page .doctor-consultation-details {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-prescription-page .doctor-medical-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-prescription-page .doctor-prescription-card {
+    padding: 20px;
+  }
+
+  .doctor-prescription-page .doctor-prescription-actions {
+    flex-direction: column;
+  }
+
+  .doctor-prescription-page .doctor-prescription-actions button {
+    width: 100%;
+  }
+}
+
+
